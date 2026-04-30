@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wing Measurement Calculator</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+max-width: 640px;
+margin: 40px auto;
+padding: 20px;
+background: #f9f9f9;
+}
+h1 {
+text-align: center;
+color: #0066cc;
+}
+.input-group {
+margin-bottom: 20px;
+}
+label {
+display: block;
+margin-bottom: 6px;
+font-weight: bold;
+font-size: 17px;
+}
+input {
+width: 100%;
+padding: 10px;
+font-size: 16px;
+box-sizing: border-box;
+border: 2px solid #ccc;
+border-radius: 4px;
+}
+input:focus {
+border-color: #0066cc;
+outline: none;
+}
+button {
+margin-top: 25px;
+padding: 14px 40px;
+font-size: 18px;
+background: #0066cc;
+color: white;
+border: none;
+border-radius: 6px;
+cursor: pointer;
+width: 100%;
+}
+button:hover {
+background: #0055aa;
+}
+.result {
+margin-top: 35px;
+padding: 25px;
+background: white;
+border: 3px solid #0066cc;
+border-radius: 10px;
+font-size: 17px; /* Smaller font */
+line-height: 2.0;
+box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+.result strong {
+display: inline-block;
+width: 170px;
+color: #0066cc;
+}
+</style>
+</head>
+<body>
+<h1>Wing Measurement Calculator</h1>
+
+<div class="input-group">
+<label>A = Depth</label>
+<input type="number" id="A" step="0.01">
+</div>
+
+<div class="input-group">
+<label>C = Front measurement</label>
+<input type="number" id="C" step="0.01">
+</div>
+
+<div class="input-group">
+<label>1 = Overall Left</label>
+<input type="number" id="one" step="0.01">
+</div>
+
+<div class="input-group">
+<label>2 = Overall Right</label>
+<input type="number" id="two" step="0.01">
+</div>
+
+<button onclick="calculate()">Calculate Center, Left & Right Wings</button>
+
+<div class="result" id="result"></div>
+
+<script>
+function calculate() {
+const A = parseFloat(document.getElementById('A').value) || 0;
+const C = parseFloat(document.getElementById('C').value) || 0;
+const one = parseFloat(document.getElementById('one').value) || 0;
+const two = parseFloat(document.getElementById('two').value) || 0;
+
+// Calculations
+const B = 0.82842 * A;
+const D = B + C;
+const E = D * 0.7071;
+const F = one - E;
+const G = two - E;
+
+// Only show the requested outputs with smaller font
+let output = `
+<strong>D = Center Wing</strong> ${D.toFixed(2)}<br>
+<strong>F = Left Wing</strong> ${F.toFixed(2)}<br>
+<strong>G = Right Wing</strong> ${G.toFixed(2)}
+`;
+
+document.getElementById('result').innerHTML = output;
+}
+
+// Start with blank result
+window.onload = function() {
+document.getElementById('result').innerHTML = '';
+};
+</script>
+</body>
+</html>

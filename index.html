@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mitre Calculators</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+max-width: 100%;
+margin: 60px auto;
+padding: 20px;
+background-color: #f8f9fa;
+text-align: center;
+}
+h1 {
+color: #1a3c6e;
+margin-bottom: 50px;
+}
+.links {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 20px;
+padding: 0 15px;
+}
+.link-card {
+display: block;
+width: 100%;
+max-width: 520px;
+padding: 32px 20px;
+background-color: white;
+border: 3px solid #1a3c6e;
+border-radius: 12px;
+text-decoration: none;
+color: #1a3c6e;
+font-size: 1.5em;
+font-weight: bold;
+transition: all 0.3s ease;
+box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.link-card:hover {
+background-color: #1a3c6e;
+color: white;
+transform: translateY(-5px);
+box-shadow: 0 10px 20px rgba(26, 60, 110, 0.3);
+}
+
+/* Make buttons take more width on smaller screens */
+@media (max-width: 600px) {
+.link-card {
+font-size: 1.4em;
+padding: 28px 15px;
+max-width: 100%;
+}
+}
+</style>
+</head>
+<body>
+<h1>Mitre Calculators</h1>
+
+<div class="links">
+<a href="mitre-wing.html" class="link-card">House Mitre Calculator</a>
+<a href="degrees.html" class="link-card">Mitre Degrees Calculator</a>
+<a href="barwing.html" class="link-card">Bar Mitre Calculator</a>
+</div>
+</body>
+</html>

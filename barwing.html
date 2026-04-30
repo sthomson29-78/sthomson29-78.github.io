@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Wing Size Calculator</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+margin: 0;
+padding: 15px;
+background: #f0f0f0;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+}
+h1 {
+text-align: center;
+color: #0066cc;
+margin: 15px 0 20px;
+font-size: 1.65em;
+}
+label {
+font-size: 1.05em;
+font-weight: bold;
+display: block;
+margin: 12px 0 6px;
+}
+input {
+width: 100%;
+padding: 14px;
+font-size: 1.25em;
+border: 2px solid #ccc;
+border-radius: 8px;
+box-sizing: border-box;
+}
+input:focus {
+border-color: #0066cc;
+outline: none;
+}
+button {
+width: 100%;
+padding: 14px;
+font-size: 1.25em;
+background: #0066cc;
+color: white;
+border: none;
+border-radius: 8px;
+margin-top: 20px;
+font-weight: bold;
+cursor: pointer;
+}
+button:active {
+background: #0055aa;
+}
+.clear-btn {
+background: #888;
+margin-top: 8px;
+}
+#result {
+margin-top: 25px;
+padding: 20px;
+background: white;
+border-radius: 12px;
+font-size: 2em;
+text-align: center;
+min-height: 100px;
+box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+.info {
+font-size: 1.05em;
+color: #555;
+margin-top: 12px;
+text-align: center;
+line-height: 1.5;
+}
+</style>
+</head>
+<body>
+<h1>Wing Size Calculator</h1>
+
+<label>Bar Size (inches)</label>
+<input type="number" id="bar" step="0.0001" placeholder="e.g. 36">
+
+<label>Wing Depth (inches)</label>
+<input type="number" id="depth" step="0.0001" placeholder="e.g. 25">
+
+<label>Overall Measurement (inches)</label>
+<input type="number" id="overall" step="0.0001" placeholder="Enter overall">
+
+<button onclick="calculateWing()">Calculate Wing Size</button>
+<button onclick="clearForm()" class="clear-btn">Clear</button>
+
+<div id="result">Enter values above</div>
+
+<div class="info" id="details"></div>
+
+<script>
+function formatNumber(num) {
+return parseFloat(num.toFixed(4)).toString();
+}
+
+function calculateWing() {
+const bar = parseFloat(document.getElementById('bar').value) || 0;
+const depth = parseFloat(document.getElementById('depth').value) || 0;
+const overall = parseFloat(document.getElementById('overall').value) || 0;
+
+const difference = bar - depth;
+const wing = overall - difference;
+
+const resultDiv = document.getElementById('result');
+const detailsDiv = document.getElementById('details');
+
+if (bar > 0 && depth > 0 && overall > 0) {
+resultDiv.innerHTML = `
+<strong>${formatNumber(wing)} inches</strong>
+`;
+detailsDiv.innerHTML = `
+Bar: ${formatNumber(bar)}" | Depth: ${formatNumber(depth)}"<br>
+Difference: ${formatNumber(difference)}" (Bar − Depth)<br>
+Overall: ${formatNumber(overall)}"<br><br>
+<strong>Wing = ${formatNumber(overall)} − ${formatNumber(difference)} = ${formatNumber(wing)}</strong>
+`;
+} else {
+resultDiv.innerHTML = `<strong style="color:#999; font-size:1.2em;">Enter bar, depth & overall</strong>`;
+detailsDiv.innerHTML = '';
+}
+}
+
+function clearForm() {
+document.getElementById('bar').value = '';
+document.getElementById('depth').value = '';
+document.getElementById('overall').value = '';
+document.getElementById('result').innerHTML = 'Enter values above';
+document.getElementById('details').innerHTML = '';
+}
+
+// Live calculation
+document.getElementById('bar').addEventListener('input', calculateWing);
+document.getElementById('depth').addEventListener('input', calculateWing);
+document.getElementById('overall').addEventListener('input', calculateWing);
+</script>
+</body>
+</html>
